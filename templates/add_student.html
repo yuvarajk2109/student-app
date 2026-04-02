@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_student.css') }}">
+    <script>
+        function addSubjectField() {
+            const container = document.getElementById('subjects-container');
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.name = 'subjects[]';
+            input.placeholder = 'Enter Subject';
+            container.appendChild(input);
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>College Management System</h1>
+        <nav>
+            <a href="{{ url_for('add_student') }}">Add Student</a>
+            <a href="{{ url_for('view_students') }}">View Student Details</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Add Student</h2>
+        <form method="POST" action="{{ url_for('save_student') }}">
+            <label>Register Number:</label>
+            <input type="text" name="register_number" required>
+
+            <label>First Name:</label>
+            <input type="text" name="first_name" required>
+
+            <label>Last Name:</label>
+            <input type="text" name="last_name" required>
+
+            <label>Department:</label>
+            <select name="department" required>
+                {% for dept in departments %}
+                    <option value="{{ dept }}">{{ dept }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Semester:</label>
+            <input type="number" name="semester" min="1" max="8" required>
+
+            <label>Subjects:</label>
+            <div id="subjects-container">
+                <input type="text" name="subjects[]" placeholder="Enter Subject">
+            </div>
+            <button type="button" onclick="addSubjectField()">Add Another Subject</button>
+
+            <button type="submit">Save Student</button>
+        </form>
+    </div>
+</body>
+</html>

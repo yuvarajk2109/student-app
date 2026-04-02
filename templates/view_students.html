@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Students</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='view_students.css') }}">
+</head>
+<body>
+    <header>
+        <h1>College Management System</h1>
+        <nav>
+            <a href="{{ url_for('add_student') }}">Add Student</a>
+            <a href="{{ url_for('view_students') }}">View Student Details</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Student Details</h2>
+        {% if students %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Register Number</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Department</th>
+                    <th>Semester</th>
+                    <th>Subjects</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student['Register Number'] }}</td>
+                    <td>{{ student['First Name'] }}</td>
+                    <td>{{ student['Last Name'] }}</td>
+                    <td>{{ student['Department'] }}</td>
+                    <td>{{ student['Semester'] }}</td>
+                    <td>
+                        <ul>
+                            {% for subject in student['Subjects'] %}
+                                <li>{{ subject }}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No students found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
